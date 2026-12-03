@@ -1,0 +1,19 @@
+const KEY="fsce.lesson.1.1";
+const $=(s,r=document)=>r.querySelector(s); const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}} function save(p){const s={...load(),...p};localStorage.setItem(KEY,JSON.stringify(s));renderProgress();}
+function renderProgress(){const s=load();const checks=$$('.mastery-check');checks.forEach(c=>c.checked=!!(s.checks||{})[c.dataset.id]);const quiz=s.quiz||0;const doneChecks=checks.filter(c=>c.checked).length;const pct=Math.round(((doneChecks/checks.length)*50)+((Math.min(quiz,80)/80)*50));$('#progressBar').style.width=pct+'%';$('#progressText').textContent=pct+'%';$('#markComplete').disabled=!(doneChecks===checks.length&&quiz>=80);$('#markComplete').textContent=s.complete?'Lesson complete ✓':'Complete mastery gate';}
+$$('.mastery-check').forEach(c=>c.addEventListener('change',()=>{const s=load(),checks=s.checks||{};checks[c.dataset.id]=c.checked;save({checks})}));
+$$('.component').forEach(b=>b.addEventListener('click',()=>{$$('.component').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');$('#componentDetail').innerHTML='<h3>'+b.dataset.name+'</h3><p>'+b.dataset.detail+'</p><p><strong>In the laptop example:</strong> '+b.dataset.example+'</p>';}));
+let trace=0;const traceSteps=[
+['Input','The keyboard detects the key press and reports an event. The event is represented as data; the keyboard does not understand the sentence you are writing.'],
+['Processing','Software interprets the key event. The operating system routes it to the focused application, and the application decides what the key means in its current state.'],
+['Storage in working memory','The document’s current contents and application state are held in RAM while you work.'],
+['Output','The application asks the graphics system to draw the letter. The display changes pixels so you can see it.'],
+['Persistent storage','When you save, the application asks the operating system to write an encoded representation of the document to persistent storage.']];
+function nextTrace(){const lis=$$('#traceSteps li');lis.forEach(x=>x.classList.remove('active'));lis[trace].classList.add('active');$('#traceExplain').innerHTML='<strong>'+traceSteps[trace][0]+':</strong> '+traceSteps[trace][1];trace=(trace+1)%traceSteps.length;$('#traceBtn').textContent=trace===0?'Restart trace':'Next step';} $('#traceBtn').addEventListener('click',nextTrace);
+const quizAnswers={q1:'b',q2:'c',q3:'a',q4:'d',q5:'b',q6:'c',q7:'a',q8:'d'};
+$('#gradeQuiz').addEventListener('click',()=>{let correct=0;Object.entries(quizAnswers).forEach(([q,a])=>{const picked=$('input[name="'+q+'"]:checked');const box=$('[data-question="'+q+'"]');box.style.borderColor=picked&&picked.value===a?'var(--green)':'var(--red)';if(picked&&picked.value===a)correct++;});const score=Math.round(correct/8*100),f=$('#quizFeedback');f.className='feedback show '+(score>=80?'good':'bad');f.innerHTML='<strong>'+score+'% ('+correct+'/8).</strong> '+(score>=80?'You passed the knowledge check. Complete the practice evidence below to unlock the mastery gate.':'Review the marked questions, revisit the relevant section, and try again. A score of 80% is required.');save({quiz:score});});
+$('#resetQuiz').addEventListener('click',()=>{$$('input[type=radio]').forEach(x=>x.checked=false);$$('.quiz-q').forEach(x=>x.style.borderColor='');$('#quizFeedback').className='feedback';save({quiz:0});});
+$('#markComplete').addEventListener('click',()=>{save({complete:true});alert('Lesson 1.1 recorded as complete. You are ready for Lesson 1.2: Hardware and Software.');});
+$('#resetLesson').addEventListener('click',()=>{if(confirm('Reset saved progress for this lesson?')){localStorage.removeItem(KEY);location.reload();}});
+renderProgress();

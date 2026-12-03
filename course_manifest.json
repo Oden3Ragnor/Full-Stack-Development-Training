@@ -1,0 +1,132 @@
+{
+  "course": "Full-Stack Engineering",
+  "build_step": 2,
+  "credential_target": "Bachelor's-level body of study",
+  "environment": "Windows",
+  "planned_lesson_count": 308,
+  "module_count": 17,
+  "navigation_policy": "One permanent app.html contains all planned lesson links; planned links may be unresolved during incremental authoring.",
+  "authored_lessons": [
+    {
+      "id": "1.1",
+      "file": "lesson_01_01_what_is_a_computer.html",
+      "title": "What Is a Computer?",
+      "estimated_minutes": "120-180",
+      "mastery_quiz": 80,
+      "assignment_score": 80
+    },
+    {
+      "id": "1.2",
+      "file": "lesson_01_02_hardware_and_software.html",
+      "title": "Hardware and Software",
+      "estimated_minutes": "180-240",
+      "mastery_quiz": 80,
+      "assignment_score": 80
+    }
+  ],
+  "next_lesson": "1.3 Electricity, Switches, and Transistors",
+  "modules": [
+    {
+      "stage": "Stage I",
+      "module": "Module 1",
+      "title": "Computers and Digital Information",
+      "lesson_count": 20
+    },
+    {
+      "stage": "Stage I",
+      "module": "Module 2",
+      "title": "Windows, Files, and Digital Work",
+      "lesson_count": 16
+    },
+    {
+      "stage": "Stage I",
+      "module": "Module 3",
+      "title": "PowerShell, Developer Tools, Git, and Scaffolding",
+      "lesson_count": 19
+    },
+    {
+      "stage": "Stage II",
+      "module": "Module 4",
+      "title": "Programming Foundations with JavaScript",
+      "lesson_count": 25
+    },
+    {
+      "stage": "Stage II",
+      "module": "Module 5",
+      "title": "Computer Science, Algorithms, and Data Structures",
+      "lesson_count": 20
+    },
+    {
+      "stage": "Stage III",
+      "module": "Module 6",
+      "title": "HTML, Semantics, Forms, and Accessibility",
+      "lesson_count": 12
+    },
+    {
+      "stage": "Stage III",
+      "module": "Module 7",
+      "title": "CSS, Responsive Design, and Visual Systems",
+      "lesson_count": 16
+    },
+    {
+      "stage": "Stage III",
+      "module": "Module 8",
+      "title": "Browser JavaScript and the DOM",
+      "lesson_count": 16
+    },
+    {
+      "stage": "Stage III",
+      "module": "Module 9",
+      "title": "TypeScript and Type-Safe Design",
+      "lesson_count": 13
+    },
+    {
+      "stage": "Stage III",
+      "module": "Module 10",
+      "title": "React Application Engineering",
+      "lesson_count": 18
+    },
+    {
+      "stage": "Stage IV",
+      "module": "Module 11",
+      "title": "Internet, HTTP, Node.js, Express, and API Design",
+      "lesson_count": 22
+    },
+    {
+      "stage": "Stage IV",
+      "module": "Module 12",
+      "title": "PostgreSQL, Data Modeling, SQL, and Persistence",
+      "lesson_count": 22
+    },
+    {
+      "stage": "Stage IV",
+      "module": "Module 13",
+      "title": "Asynchronous Integration and Real-Time Systems",
+      "lesson_count": 14
+    },
+    {
+      "stage": "Stage V",
+      "module": "Module 14",
+      "title": "Application Security, Identity, and Privacy",
+      "lesson_count": 18
+    },
+    {
+      "stage": "Stage V",
+      "module": "Module 15",
+      "title": "Software Engineering, Testing, and Quality",
+      "lesson_count": 17
+    },
+    {
+      "stage": "Stage VI",
+      "module": "Module 16",
+      "title": "Production, Containers, Delivery, and Operations",
+      "lesson_count": 20
+    },
+    {
+      "stage": "Stage VII",
+      "module": "Module 17",
+      "title": "Advanced Architecture and Senior Engineering",
+      "lesson_count": 20
+    }
+  ]
+}
